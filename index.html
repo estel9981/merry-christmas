@@ -4,15 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Merry Christmas - A Special Gift For You</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- 引入英文手写体、无衬线字体，以及童趣中文手写体（ZCOOL KuaiLe / Ma Shan Zheng） -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Ma+Shan+Zheng&family=Montserrat:wght@300;400;600&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
     <style>
+        /* 自定义带白色外描边的黑色小猫爪鼠标指针（确保在深色背景下清晰可见） */
+        * {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><g transform='rotate(-18 18 18)'><ellipse cx='18' cy='22' rx='8.5' ry='7' fill='%2318181b' stroke='%23ffffff' stroke-width='2'/><circle cx='9.5' cy='14' r='3.4' fill='%2318181b' stroke='%23ffffff' stroke-width='1.8'/><circle cx='15' cy='10.5' r='3.6' fill='%2318181b' stroke='%23ffffff' stroke-width='1.8'/><circle cx='21.5' cy='10.8' r='3.6' fill='%2318181b' stroke='%23ffffff' stroke-width='1.8'/><circle cx='26.5' cy='14.5' r='3.3' fill='%2318181b' stroke='%23ffffff' stroke-width='1.8'/><ellipse cx='18' cy='22.5' rx='4.5' ry='3.5' fill='%23f48fb1'/><circle cx='9.5' cy='14' r='1.5' fill='%23f48fb1'/><circle cx='15' cy='10.5' r='1.6' fill='%23f48fb1'/><circle cx='21.5' cy='10.8' r='1.6' fill='%23f48fb1'/><circle cx='26.5' cy='14.5' r='1.4' fill='%23f48fb1'/></g></svg>") 16 14, auto !important;
+        }
+
         body, html {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
             overflow: hidden;
-            /* 柔和的深松夜空背景，不刺眼 */
             background: radial-gradient(circle at center, #0e1f18 0%, #050a08 100%);
             font-family: 'Montserrat', sans-serif;
             user-select: none;
@@ -77,7 +82,6 @@
             border: none;
             border-radius: 50px;
             color: #1a241d;
-            cursor: pointer;
             box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             animation: pulse 2s infinite;
@@ -124,7 +128,6 @@
             font-size: 0.82rem;
             font-weight: 600;
             letter-spacing: 0.8px;
-            cursor: pointer;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -196,6 +199,69 @@
             font-size: 0.82rem;
             letter-spacing: 1px;
         }
+
+        /* ================= 树顶小猫触发的童趣手写气泡弹窗 ================= */
+        #cat-popup {
+            position: fixed;
+            z-index: 45;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -115%) scale(0.75) rotate(-3deg);
+            transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* 像小孩拿水彩笔在手账纸上画出的不规则手绘边框 */
+            background: #fffdf5;
+            border: 3px solid #2c2c2c;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            padding: 16px 24px;
+            box-shadow: 5px 7px 0px rgba(44, 44, 44, 0.85), 0 12px 30px rgba(0, 0, 0, 0.45);
+            max-width: 340px;
+            text-align: center;
+        }
+        #cat-popup.visible {
+            opacity: 1;
+            transform: translate(-50%, -120%) scale(1) rotate(-1.5deg);
+        }
+        /* 气泡底部小尖角 */
+        #cat-popup::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%) rotate(8deg);
+            border-width: 14px 12px 0;
+            border-style: solid;
+            border-color: #2c2c2c transparent transparent transparent;
+        }
+        #cat-popup::before {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 50%;
+            transform: translateX(-50%) rotate(8deg);
+            border-width: 11px 9px 0;
+            border-style: solid;
+            border-color: #fffdf5 transparent transparent transparent;
+            z-index: 1;
+        }
+        .kid-handwriting {
+            font-family: 'ZCOOL KuaiLe', 'Ma Shan Zheng', cursive, sans-serif;
+            font-size: 1.32rem;
+            color: #222222;
+            line-height: 1.65;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+        /* 每个字歪歪扭扭的小孩笔触微调 */
+        .kid-char {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+        .cat-paw-doodle {
+            font-size: 1rem;
+            margin-left: 4px;
+            display: inline-block;
+            transform: rotate(15deg);
+        }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -215,7 +281,8 @@
     <div id="ui-hud">
         ✨ Drag to rotate the tree<br>
         🔍 Scroll or pinch to zoom<br>
-        🖼️ Tap any photo to view memories
+        🖼️ Tap any photo to view memories<br>
+        🐾 Hover or tap the kitty on top!
     </div>
 
     <!-- 右上角音乐控制按钮 -->
@@ -223,6 +290,11 @@
         <span class="music-icon" id="music-icon">🎄</span>
         <span id="music-text">Play Music</span>
     </button>
+
+    <!-- 树顶小猫歪歪扭扭童趣手写气泡弹窗 -->
+    <div id="cat-popup">
+        <div class="kid-handwriting" id="kid-text"></div>
+    </div>
 
     <!-- 照片放大层（带 Merry Christmas! 字样） -->
     <div id="photo-modal" onclick="closeModal()">
@@ -244,12 +316,58 @@
         const PHOTO_COUNT = 6; // 如果你有8张照片，把这里的 6 改成 8
         // =================================================================
 
-        let scene, camera, renderer, controls, treeGroup, topStarMesh;
+        let scene, camera, renderer, controls, treeGroup, topStarMesh, catGroup;
         const photoMeshes = [];
+        const catHitMeshes = []; // 用于检测鼠标是否摸到小猫
         const raycaster = new THREE.Raycaster();
         const mouse = new THREE.Vector2();
         const bgm = document.getElementById('bgm');
         let isPlaying = false;
+        let isHoveringCat = false;
+
+        // 生成小孩歪歪扭扭手写字效果
+        function initKidHandwriting() {
+            const rawText = "你好，有冻干才给摸——算无遗策皮新新";
+            const container = document.getElementById('kid-text');
+            // 预设一组像小孩写字一样高高低低、左右歪斜的角度与偏移
+            const transforms = [
+                "rotate(-6deg) translateY(1px)",
+                "rotate(5deg) translateY(-2px)",
+                "rotate(-3deg) translateY(2px)",
+                "rotate(7deg) translateY(-1px)",
+                "rotate(-8deg) translateY(1px)",
+                "rotate(4deg) translateY(-2px)",
+                "rotate(-5deg) translateY(2px)",
+                "rotate(6deg) translateY(-1px)",
+                "rotate(-4deg) translateY(1px)",
+                "rotate(8deg) translateY(-2px)",
+                "rotate(-2deg) translateY(0px)",
+                "rotate(2deg) translateY(0px)",
+                "rotate(-7deg) translateY(2px)",
+                "rotate(6deg) translateY(-2px)",
+                "rotate(-5deg) translateY(1px)",
+                "rotate(7deg) translateY(-1px)",
+                "rotate(-6deg) translateY(2px)",
+                "rotate(5deg) translateY(-2px)",
+                "rotate(-4deg) translateY(1px)"
+            ];
+
+            rawText.split('').forEach((char, idx) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.className = 'kid-char';
+                span.style.transform = transforms[idx % transforms.length];
+                // 偶尔个别字稍微大一点或小一点，更像小孩写字
+                if (idx % 4 === 1) span.style.fontSize = '1.42rem';
+                if (idx % 5 === 3) span.style.fontSize = '1.22rem';
+                container.appendChild(span);
+            });
+
+            const paw = document.createElement('span');
+            paw.textContent = '🐾';
+            paw.className = 'cat-paw-doodle';
+            container.appendChild(paw);
+        }
 
         // 音乐控制函数
         function updateMusicUI(playing) {
@@ -289,6 +407,8 @@
         });
 
         function init() {
+            initKidHandwriting();
+
             const container = document.getElementById('canvas-container');
             scene = new THREE.Scene();
             scene.fog = new THREE.FogExp2(0x07120d, 0.02);
@@ -323,30 +443,30 @@
             createPhotoGallery();
             createGentleSnow();
 
+            // 监听鼠标移动（用于悬停摸小猫）和点击（查看照片或点击小猫）
+            window.addEventListener('pointermove', onPointerMove);
             window.addEventListener('pointerdown', onPointerDown);
             window.addEventListener('resize', onWindowResize);
             animate();
         }
 
-        // 1. 柔和温润的绿色圣诞树 + 彩色灯光（不晃眼）
+        // 1. 柔和温润的绿色圣诞树 + 彩色灯光
         function createWarmGreenTree() {
             const particleCount = 4200;
             const geometry = new THREE.BufferGeometry();
             const positions = [];
             const colors = [];
 
-            // 柔和森林绿/松针绿层次
             const deepPine = new THREE.Color(0x144528);
             const softForest = new THREE.Color(0x236b3e);
             const sageGreen = new THREE.Color(0x3a8c57);
 
-            // 温和不刺眼的彩色灯光
             const lightColors = [
-                new THREE.Color(0xffca57), // 暖琥珀灯
-                new THREE.Color(0xe55353), // 浆果红灯
-                new THREE.Color(0xf48fb1), // 柔雾粉灯
-                new THREE.Color(0xb39ddb), // 薰衣草紫灯
-                new THREE.Color(0x80cbc4)  // 浅青绿灯
+                new THREE.Color(0xffca57),
+                new THREE.Color(0xe55353),
+                new THREE.Color(0xf48fb1),
+                new THREE.Color(0xb39ddb),
+                new THREE.Color(0x80cbc4)
             ];
 
             for (let i = 0; i < particleCount; i++) {
@@ -375,7 +495,6 @@
             geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
             geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 
-            // 使用 NormalBlending 让绿色更柔和自然，不产生过曝炫光
             const material = new THREE.PointsMaterial({
                 size: 0.24,
                 vertexColors: true,
@@ -389,63 +508,64 @@
 
         // 2. 毛茸茸的长毛银渐层小猫（粗长蓬松大尾巴 + 柔和浅绿眼睛）+ 头顶星星
         function createFluffySilverCatAndStar() {
-            const catGroup = new THREE.Group();
+            catGroup = new THREE.Group();
             catGroup.position.set(0, 9.0, 0);
 
-            // 柔和哑光绒毛材质
             const creamWhiteMat = new THREE.MeshLambertMaterial({ color: 0xf6f6f4 });
             const silverShadeMat = new THREE.MeshLambertMaterial({ color: 0x9aa3ab });
             const darkSilverMat = new THREE.MeshLambertMaterial({ color: 0x76808a });
             const earInnerMat = new THREE.MeshBasicMaterial({ color: 0xf2b5c0 });
-            // 柔和的浅薄荷绿眼睛（不刺眼）
             const softLightGreenEyeMat = new THREE.MeshBasicMaterial({ color: 0x88c999 });
             const pupilMat = new THREE.MeshBasicMaterial({ color: 0x1e2b22 });
             const noseMat = new THREE.MeshBasicMaterial({ color: 0xe89ca8 });
 
-            // --- A. 蓬松的长毛身体（多层绒毛球组合出毛茸茸轮廓） ---
+            // 添加一个透明的“摸猫感应区”球体，让鼠标更容易碰到整只小猫和大尾巴
+            const hitBox = new THREE.Mesh(
+                new THREE.SphereGeometry(1.45, 16, 16),
+                new THREE.MeshBasicMaterial({ visible: false })
+            );
+            hitBox.position.set(0, 0.55, -0.2);
+            catGroup.add(hitBox);
+            catHitMeshes.push(hitBox);
+
+            // 蓬松长毛身体
             const mainBody = new THREE.Mesh(new THREE.SphereGeometry(0.65, 24, 24), creamWhiteMat);
             mainBody.scale.set(1.05, 1.12, 1.0);
             catGroup.add(mainBody);
 
-            // 胸前大围脖白毛（长毛猫特征）
             const chestRuff = new THREE.Mesh(new THREE.SphereGeometry(0.52, 20, 20), creamWhiteMat);
             chestRuff.scale.set(1.15, 0.9, 0.85);
             chestRuff.position.set(0, 0.35, 0.34);
             catGroup.add(chestRuff);
 
-            // 背部银渐层长毛披风
             const backFluff = new THREE.Mesh(new THREE.SphereGeometry(0.66, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.58), silverShadeMat);
             backFluff.rotation.x = -0.35;
             backFluff.position.set(0, 0.04, -0.04);
             catGroup.add(backFluff);
 
-            // --- B. 圆润毛茸茸的脑袋 + 蓬松腮毛 ---
+            // 圆脑袋
             const head = new THREE.Mesh(new THREE.SphereGeometry(0.56, 24, 24), creamWhiteMat);
             head.scale.set(1.12, 0.95, 1.0);
             head.position.set(0, 0.92, 0.06);
             catGroup.add(head);
 
-            // 头顶银渐层渐层毛色
             const headCap = new THREE.Mesh(new THREE.SphereGeometry(0.57, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.44), silverShadeMat);
             headCap.scale.set(1.12, 0.95, 1.0);
             headCap.position.set(0, 0.94, 0.05);
             catGroup.add(headCap);
 
-            // 两侧蓬松长腮毛 + 爪子
+            // 腮毛、爪子、耳朵、浅绿眼睛
             [-1, 1].forEach(side => {
-                // 腮毛簇（长毛银渐层圆脸核心）
                 const cheekFluff = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), creamWhiteMat);
                 cheekFluff.scale.set(1.1, 0.85, 0.9);
                 cheekFluff.position.set(side * 0.42, 0.78, 0.16);
                 catGroup.add(cheekFluff);
 
-                // 毛茸茸前爪
                 const paw = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 16), creamWhiteMat);
                 paw.scale.set(1.0, 0.8, 1.2);
                 paw.position.set(side * 0.26, -0.55, 0.42);
                 catGroup.add(paw);
 
-                // 尖耳朵 + 耳尖银灰毛 + 粉色内耳
                 const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.46, 16), silverShadeMat);
                 ear.position.set(side * 0.36, 1.40, 0.04);
                 ear.rotation.z = -side * 0.28;
@@ -456,17 +576,14 @@
                 innerEar.rotation.z = -side * 0.28;
                 catGroup.add(innerEar);
 
-                // 柔和浅绿色大眼睛
                 const eye = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), softLightGreenEyeMat);
                 eye.position.set(side * 0.22, 0.95, 0.56);
                 catGroup.add(eye);
 
-                // 黑色瞳孔
                 const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 12), pupilMat);
                 pupil.position.set(side * 0.22, 0.95, 0.62);
                 catGroup.add(pupil);
 
-                // 温柔白色眼神光
                 const highlight = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
                 highlight.position.set(side * 0.24, 0.98, 0.655);
                 catGroup.add(highlight);
@@ -478,7 +595,7 @@
             nose.position.set(0, 0.84, 0.61);
             catGroup.add(nose);
 
-            // --- C. 粗且长的蓬松毛茸茸大尾巴（多节绒毛球渐变衔接，自然翘起） ---
+            // 粗且长的蓬松大尾巴
             const tailSegments = [
                 { y: -0.35, z: -0.58, r: 0.24, mat: creamWhiteMat },
                 { y: -0.15, z: -0.82, r: 0.29, mat: silverShadeMat },
@@ -495,22 +612,18 @@
                 catGroup.add(puff);
             });
 
-            // --- D. 给整只小猫表面加上一层细腻的“长毛光晕粒子”，增强毛茸茸真实感 ---
+            // 长毛绒毛光晕粒子
             const furCount = 650;
             const furGeo = new THREE.BufferGeometry();
             const furPos = [];
             for (let i = 0; i < furCount; i++) {
-                // 在身体、头部、尾巴周围随机分布细小绒毛尖
                 const zone = Math.random();
                 let cx = 0, cy = 0, cz = 0, rx = 0.7, ry = 0.7, rz = 0.7;
                 if (zone < 0.45) {
-                    // 身体绒毛
                     cy = 0.0; rx = 0.72; ry = 0.78; rz = 0.68;
                 } else if (zone < 0.75) {
-                    // 头部与腮毛绒毛
                     cy = 0.92; cz = 0.06; rx = 0.68; ry = 0.58; rz = 0.60;
                 } else {
-                    // 大尾巴绒毛
                     const t = Math.random();
                     cy = -0.3 + t * 1.7;
                     cz = -0.65 - Math.sin(t * Math.PI) * 0.48;
@@ -531,10 +644,9 @@
                 transparent: true,
                 opacity: 0.65
             });
-            const furHalo = new THREE.Points(furGeo, furMat);
-            catGroup.add(furHalo);
+            catGroup.add(new THREE.Points(furGeo, furMat));
 
-            // --- E. 小猫头顶悬浮的温暖金色五角星 ---
+            // 头顶金色五角星
             const starShape = new THREE.Shape();
             const outerRadius = 0.52;
             const innerRadius = 0.23;
@@ -606,7 +718,50 @@
             scene.add(snowSystem);
         }
 
-        // 点击抓取照片
+        // 将小猫的 3D 位置实时映射到屏幕坐标，确保气泡始终精准浮在小猫上方
+        function updateCatPopupPosition() {
+            if (!catGroup) return;
+            const popup = document.getElementById('cat-popup');
+            const worldPos = new THREE.Vector3();
+            catGroup.getWorldPosition(worldPos);
+            worldPos.y += 1.4; // 气泡定位于小猫头顶上方
+
+            worldPos.project(camera);
+            const x = (worldPos.x * 0.5 + 0.5) * window.innerWidth;
+            const y = (-worldPos.y * 0.5 + 0.5) * window.innerHeight;
+
+            // 限制在屏幕安全区域内，避免边缘裁切
+            const clampedX = Math.max(185, Math.min(window.innerWidth - 185, x));
+            const clampedY = Math.max(120, Math.min(window.innerHeight - 40, y));
+
+            popup.style.left = `${clampedX}px`;
+            popup.style.top = `${clampedY}px`;
+        }
+
+        // 鼠标移动检测：当猫爪指针移动到树顶小猫时弹出手写气泡
+        function onPointerMove(event) {
+            if (document.getElementById('photo-modal').style.display === 'flex') return;
+            if (document.getElementById('start-overlay').style.visibility !== 'hidden' &&
+                document.getElementById('start-overlay').style.opacity !== '0') return;
+
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const hitCat = raycaster.intersectObjects(catHitMeshes);
+            const popup = document.getElementById('cat-popup');
+
+            if (hitCat.length > 0) {
+                isHoveringCat = true;
+                updateCatPopupPosition();
+                popup.classList.add('visible');
+            } else {
+                isHoveringCat = false;
+                popup.classList.remove('visible');
+            }
+        }
+
+        // 点击交互：支持点击照片放大，也支持手机端轻触小猫弹出/收起气泡
         function onPointerDown(event) {
             if (document.getElementById('photo-modal').style.display === 'flex') return;
             if (event.target.closest('#music-btn') || event.target.closest('#start-overlay')) return;
@@ -615,8 +770,22 @@
             mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
             raycaster.setFromCamera(mouse, camera);
-            const intersects = raycaster.intersectObjects(photoMeshes);
 
+            // 优先检测是否点击了树顶小猫（适配触屏设备）
+            const hitCat = raycaster.intersectObjects(catHitMeshes);
+            const popup = document.getElementById('cat-popup');
+            if (hitCat.length > 0) {
+                isHoveringCat = true;
+                updateCatPopupPosition();
+                popup.classList.add('visible');
+                return;
+            } else {
+                isHoveringCat = false;
+                popup.classList.remove('visible');
+            }
+
+            // 检测是否点击了照片
+            const intersects = raycaster.intersectObjects(photoMeshes);
             if (intersects.length > 0) {
                 const imgSrc = intersects[0].object.userData.imgSrc;
                 openModal(imgSrc);
@@ -624,6 +793,8 @@
         }
 
         function openModal(src) {
+            // 打开照片时先收起小猫气泡，避免遮挡
+            document.getElementById('cat-popup').classList.remove('visible');
             const modal = document.getElementById('photo-modal');
             const img = document.getElementById('modal-img');
             img.src = src;
@@ -654,11 +825,21 @@
                 topStarMesh.rotation.y += 0.022;
             }
 
+            // 如果正在摸小猫，小猫会开心地点点头晃一晃，气泡也会跟着移动
+            if (catGroup) {
+                if (isHoveringCat) {
+                    catGroup.rotation.z = Math.sin(elapsed * 8) * 0.08;
+                    updateCatPopupPosition();
+                } else {
+                    catGroup.rotation.z *= 0.9;
+                }
+            }
+
             // 雪花缓慢下落 + 轻柔左右摇曳
             const positions = snowSystem.geometry.attributes.position.array;
             for (let i = 0; i < positions.length; i += 3) {
-                positions[i] += Math.sin(elapsed * 0.5 + i) * 0.004; // 轻微随风飘动
-                positions[i + 1] -= 0.018; // 下落速度放缓
+                positions[i] += Math.sin(elapsed * 0.5 + i) * 0.004;
+                positions[i + 1] -= 0.018;
                 if (positions[i + 1] < -10) {
                     positions[i + 1] = 22;
                 }
