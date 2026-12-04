@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Christmas - A Special Gift For You</title>
-    <!-- 引入英文手写体、无衬线字体，以及童趣中文手写体（ZCOOL KuaiLe / Ma Shan Zheng） -->
+    <title>Merry Christmas Mia - A Winter Tale</title>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Ma+Shan+Zheng&family=Montserrat:wght@300;400;600&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
     <style>
-        /* 自定义带白色外描边的黑色小猫爪鼠标指针（确保在深色背景下清晰可见） */
+        /* 带白色外描边的黑色小猫爪鼠标指针 */
         * {
             cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><g transform='rotate(-18 18 18)'><ellipse cx='18' cy='22' rx='8.5' ry='7' fill='%2318181b' stroke='%23ffffff' stroke-width='2'/><circle cx='9.5' cy='14' r='3.4' fill='%2318181b' stroke='%23ffffff' stroke-width='1.8'/><circle cx='15' cy='10.5' r='3.6' fill='%2318181b' stroke='%23ffffff' stroke-width='1.8'/><circle cx='21.5' cy='10.8' r='3.6' fill='%2318181b' stroke='%23ffffff' stroke-width='1.8'/><circle cx='26.5' cy='14.5' r='3.3' fill='%2318181b' stroke='%23ffffff' stroke-width='1.8'/><ellipse cx='18' cy='22.5' rx='4.5' ry='3.5' fill='%23f48fb1'/><circle cx='9.5' cy='14' r='1.5' fill='%23f48fb1'/><circle cx='15' cy='10.5' r='1.6' fill='%23f48fb1'/><circle cx='21.5' cy='10.8' r='1.6' fill='%23f48fb1'/><circle cx='26.5' cy='14.5' r='1.4' fill='%23f48fb1'/></g></svg>") 16 14, auto !important;
         }
@@ -18,7 +17,7 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background: radial-gradient(circle at center, #0e1f18 0%, #050a08 100%);
+            background: radial-gradient(circle at center, #0b1813 0%, #030705 100%);
             font-family: 'Montserrat', sans-serif;
             user-select: none;
         }
@@ -30,94 +29,106 @@
             left: 0;
         }
 
-        /* 开场磨砂玻璃欢迎界面 */
-        #start-overlay {
+        /* ================= 眨眼苏醒遮罩层（上下眼睑特效） ================= */
+        .eyelid {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 52%;
+            background: #000000;
+            z-index: 200;
+            pointer-events: none;
+            transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 60px 30px #000000;
+        }
+        #eyelid-top {
+            top: 0;
+            transform: translateY(0%);
+        }
+        #eyelid-bottom {
+            bottom: 0;
+            transform: translateY(0%);
+        }
+        /* 眨眼动画状态 */
+        body.eyes-half #eyelid-top { transform: translateY(-45%); }
+        body.eyes-half #eyelid-bottom { transform: translateY(45%); }
+        body.eyes-blink #eyelid-top { transform: translateY(-10%); }
+        body.eyes-blink #eyelid-bottom { transform: translateY(10%); }
+        body.eyes-open #eyelid-top { transform: translateY(-120%); }
+        body.eyes-open #eyelid-bottom { transform: translateY(120%); }
+
+        /* 视线朦胧模糊渐清晰层 */
+        #wake-blur {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, rgba(16, 36, 26, 0.94) 0%, rgba(5, 10, 8, 0.98) 100%);
-            backdrop-filter: blur(12px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-            box-sizing: border-box;
-            transition: opacity 1.2s ease, visibility 1.2s ease;
+            backdrop-filter: blur(14px);
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 150;
+            pointer-events: none;
+            transition: opacity 2.5s ease, backdrop-filter 2.5s ease;
         }
-        .welcome-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 224, 130, 0.25);
-            border-radius: 24px;
-            padding: 45px 35px;
-            max-width: 420px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(255, 215, 130, 0.08);
-        }
-        .welcome-title {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3.4rem;
-            margin: 0 0 10px 0;
-            background: linear-gradient(to right, #fff8e7, #ffd54f, #ffb74d);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 4px 15px rgba(255, 213, 79, 0.25);
-        }
-        .welcome-sub {
-            color: #cbd8d0;
-            font-size: 0.95rem;
-            font-weight: 300;
-            letter-spacing: 1px;
-            margin-bottom: 32px;
-            line-height: 1.6;
-        }
-        #start-btn {
-            padding: 15px 42px;
-            font-size: 1rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 100%);
-            border: none;
-            border-radius: 50px;
-            color: #1a241d;
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            animation: pulse 2s infinite;
-        }
-        #start-btn:hover {
-            transform: scale(1.06);
-            box-shadow: 0 0 35px rgba(243, 229, 171, 0.8);
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.04); }
-            100% { transform: scale(1); }
+        body.eyes-open #wake-blur {
+            opacity: 0;
+            backdrop-filter: blur(0px);
         }
 
-        /* 左上角极简英文操作提示 */
+        /* 循迹猫脚印引导提示 */
+        #trail-guide {
+            position: fixed;
+            bottom: 42px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            background: rgba(10, 22, 17, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 224, 130, 0.32);
+            border-radius: 50px;
+            padding: 13px 28px;
+            color: #fff6dc;
+            font-size: 0.92rem;
+            letter-spacing: 1px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.6s ease;
+            animation: floatHint 2.2s ease-in-out infinite;
+        }
+        #trail-guide.show {
+            opacity: 1;
+        }
+        @keyframes floatHint {
+            0%, 100% { transform: translate(-50%, 0px); }
+            50% { transform: translate(-50%, -6px); }
+        }
+
+        /* 左上角主界面操作提示（到达树下后渐显） */
         #ui-hud {
             position: fixed;
             top: 22px; left: 22px;
-            background: rgba(12, 24, 18, 0.5);
+            background: rgba(12, 24, 18, 0.52);
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 230, 160, 0.18);
             border-radius: 14px;
             padding: 12px 18px;
-            color: rgba(235, 245, 238, 0.85);
+            color: rgba(235, 245, 238, 0.88);
             pointer-events: none;
             z-index: 10;
             font-size: 0.8rem;
             letter-spacing: 0.5px;
-            line-height: 1.8;
+            line-height: 1.85;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+        #ui-hud.visible {
+            opacity: 1;
         }
 
         /* 右上角音乐开始/暂停按钮 */
         #music-btn {
             position: fixed;
             top: 22px; right: 22px;
-            z-index: 20;
+            z-index: 70;
             background: rgba(12, 24, 18, 0.6);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 224, 130, 0.35);
@@ -155,7 +166,7 @@
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(4, 10, 7, 0.86);
-            z-index: 50;
+            z-index: 80;
             justify-content: center;
             align-items: center;
             flex-direction: column;
@@ -200,7 +211,7 @@
             letter-spacing: 1px;
         }
 
-        /* ================= 树顶小猫触发的童趣手写气泡弹窗 ================= */
+        /* 树顶小猫触发的童趣手写气泡弹窗 */
         #cat-popup {
             position: fixed;
             z-index: 45;
@@ -208,7 +219,6 @@
             opacity: 0;
             transform: translate(-50%, -115%) scale(0.75) rotate(-3deg);
             transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            /* 像小孩拿水彩笔在手账纸上画出的不规则手绘边框 */
             background: #fffdf5;
             border: 3px solid #2c2c2c;
             border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
@@ -221,7 +231,6 @@
             opacity: 1;
             transform: translate(-50%, -120%) scale(1) rotate(-1.5deg);
         }
-        /* 气泡底部小尖角 */
         #cat-popup::after {
             content: '';
             position: absolute;
@@ -251,10 +260,8 @@
             letter-spacing: 1px;
             display: inline-block;
         }
-        /* 每个字歪歪扭扭的小孩笔触微调 */
         .kid-char {
             display: inline-block;
-            transition: transform 0.2s ease;
         }
         .cat-paw-doodle {
             font-size: 1rem;
@@ -268,19 +275,18 @@
 </head>
 <body>
 
-    <!-- 英文开场欢迎卡片 -->
-    <div id="start-overlay">
-        <div class="welcome-card">
-            <h1 class="welcome-title">Merry Christmas</h1>
-            <p class="welcome-sub">A little winter wonderland made just for you.<br>Turn on your sound for the full magic.</p>
-            <button id="start-btn">Open Your Gift</button>
-        </div>
-    </div>
+    <!-- 眨眼苏醒上下眼睑与朦胧层 -->
+    <div id="eyelid-top" class="eyelid"></div>
+    <div id="eyelid-bottom" class="eyelid"></div>
+    <div id="wake-blur"></div>
 
-    <!-- 左上角操作提示 -->
+    <!-- 循迹猫脚印引导提示 -->
+    <div id="trail-guide">🐾 Tap the glowing pawprints in the snow to follow the kitty... (0/4)</div>
+
+    <!-- 左上角操作提示（抵达树下并汇聚成树后显示） -->
     <div id="ui-hud">
         ✨ Drag to rotate the tree<br>
-        🔍 Scroll or pinch to zoom<br>
+        🔭 Drag downward to look from above (Secret!)<br>
         🖼️ Tap any photo to view memories<br>
         🐾 Hover or tap the kitty on top!
     </div>
@@ -296,7 +302,7 @@
         <div class="kid-handwriting" id="kid-text"></div>
     </div>
 
-    <!-- 照片放大层（带 Merry Christmas! 字样） -->
+    <!-- 照片放大层 -->
     <div id="photo-modal" onclick="closeModal()">
         <div class="polaroid-card" onclick="event.stopPropagation()">
             <img id="modal-img" src="" alt="Memory">
@@ -317,38 +323,57 @@
         // =================================================================
 
         let scene, camera, renderer, controls, treeGroup, topStarMesh, catGroup;
+        let treePoints, treeGeometry, trunkMesh;
+        const photoGroups = [];
         const photoMeshes = [];
-        const catHitMeshes = []; // 用于检测鼠标是否摸到小猫
+        const catHitMeshes = [];
+        const pawSteps = []; // 雪地上的猫爪脚印对象
+
         const raycaster = new THREE.Raycaster();
         const mouse = new THREE.Vector2();
         const bgm = document.getElementById('bgm');
         let isPlaying = false;
         let isHoveringCat = false;
 
-        // 生成小孩歪歪扭扭手写字效果
+        // 场景阶段状态：
+        // 'waking' -> 'walking' (点击4次脚印靠近) -> 'forming' (粒子汇聚成树) -> 'interactive' (完全交互 + 俯视彩蛋)
+        let scenePhase = 'waking';
+        let walkStep = 0;
+        const TOTAL_STEPS = 4;
+
+        // 镜头推进阶梯坐标（从远方雪地一步步靠近圣诞树）
+        const cameraWaypoints = [
+            { pos: new THREE.Vector3(0, 4.5, 58), target: new THREE.Vector3(0, 1.5, 0) }, // 0: 刚睁眼，远望树影与雪地脚印
+            { pos: new THREE.Vector3(0, 5.2, 46), target: new THREE.Vector3(0, 2.0, 0) }, // 1: 第1步脚印
+            { pos: new THREE.Vector3(0, 5.8, 36), target: new THREE.Vector3(0, 2.5, 0) }, // 2: 第2步脚印
+            { pos: new THREE.Vector3(0, 6.6, 28), target: new THREE.Vector3(0, 2.8, 0) }, // 3: 第3步脚印
+            { pos: new THREE.Vector3(0, 7.5, 22.5), target: new THREE.Vector3(0, 2.5, 0) } // 4: 抵达圣诞树下！
+        ];
+        let desiredCamPos = cameraWaypoints[0].pos.clone();
+        let desiredTarget = cameraWaypoints[0].target.clone();
+
+        // 粒子数据数组（12,000 颗高密度粒子）
+        const PARTICLE_COUNT = 12500;
+        const swirlPos = new Float32Array(PARTICLE_COUNT * 3);   // 初始漫天飞舞位置
+        const treePos = new Float32Array(PARTICLE_COUNT * 3);    // 圣诞树形态位置
+        const easterPos = new Float32Array(PARTICLE_COUNT * 3);  // 俯视彩蛋 "Merry Christmas Mia." 位置
+        const currentPos = new Float32Array(PARTICLE_COUNT * 3);
+        let formProgress = 0; // 0 = 漫天飞雪状态, 1 = 完整圣诞树状态
+
+        // 1. 初始化小孩歪歪扭扭手写字
         function initKidHandwriting() {
             const rawText = "你好，有冻干才给摸——算无遗策皮新新";
             const container = document.getElementById('kid-text');
-            // 预设一组像小孩写字一样高高低低、左右歪斜的角度与偏移
             const transforms = [
-                "rotate(-6deg) translateY(1px)",
-                "rotate(5deg) translateY(-2px)",
-                "rotate(-3deg) translateY(2px)",
-                "rotate(7deg) translateY(-1px)",
-                "rotate(-8deg) translateY(1px)",
-                "rotate(4deg) translateY(-2px)",
-                "rotate(-5deg) translateY(2px)",
-                "rotate(6deg) translateY(-1px)",
-                "rotate(-4deg) translateY(1px)",
-                "rotate(8deg) translateY(-2px)",
-                "rotate(-2deg) translateY(0px)",
-                "rotate(2deg) translateY(0px)",
-                "rotate(-7deg) translateY(2px)",
-                "rotate(6deg) translateY(-2px)",
-                "rotate(-5deg) translateY(1px)",
-                "rotate(7deg) translateY(-1px)",
-                "rotate(-6deg) translateY(2px)",
-                "rotate(5deg) translateY(-2px)",
+                "rotate(-6deg) translateY(1px)", "rotate(5deg) translateY(-2px)",
+                "rotate(-3deg) translateY(2px)", "rotate(7deg) translateY(-1px)",
+                "rotate(-8deg) translateY(1px)", "rotate(4deg) translateY(-2px)",
+                "rotate(-5deg) translateY(2px)", "rotate(6deg) translateY(-1px)",
+                "rotate(-4deg) translateY(1px)", "rotate(8deg) translateY(-2px)",
+                "rotate(-2deg) translateY(0px)", "rotate(2deg) translateY(0px)",
+                "rotate(-7deg) translateY(2px)", "rotate(6deg) translateY(-2px)",
+                "rotate(-5deg) translateY(1px)", "rotate(7deg) translateY(-1px)",
+                "rotate(-6deg) translateY(2px)", "rotate(5deg) translateY(-2px)",
                 "rotate(-4deg) translateY(1px)"
             ];
 
@@ -357,7 +382,6 @@
                 span.textContent = char;
                 span.className = 'kid-char';
                 span.style.transform = transforms[idx % transforms.length];
-                // 偶尔个别字稍微大一点或小一点，更像小孩写字
                 if (idx % 4 === 1) span.style.fontSize = '1.42rem';
                 if (idx % 5 === 3) span.style.fontSize = '1.22rem';
                 container.appendChild(span);
@@ -369,7 +393,7 @@
             container.appendChild(paw);
         }
 
-        // 音乐控制函数
+        // 音乐控制
         function updateMusicUI(playing) {
             isPlaying = playing;
             const text = document.getElementById('music-text');
@@ -392,124 +416,313 @@
             }
         }
 
-        // 点击开场按钮触发音乐与进入场景
-        document.getElementById('start-btn').addEventListener('click', () => {
-            const overlay = document.getElementById('start-overlay');
-            overlay.style.opacity = '0';
-            overlay.style.visibility = 'hidden';
-            
-            bgm.play().then(() => {
-                updateMusicUI(true);
-            }).catch(e => {
-                console.log("Audio play prevented:", e);
-                updateMusicUI(false);
-            });
-        });
+        function tryAutoPlayMusic() {
+            if (!isPlaying) {
+                bgm.play().then(() => updateMusicUI(true)).catch(() => {});
+            }
+        }
+
+        // 电影眨眼苏醒序列动画
+        function startWakeUpSequence() {
+            // 0.3秒后第一次半睁眼
+            setTimeout(() => {
+                document.body.classList.add('eyes-half');
+            }, 300);
+
+            // 1.3秒后眨一下眼
+            setTimeout(() => {
+                document.body.classList.remove('eyes-half');
+                document.body.classList.add('eyes-blink');
+            }, 1350);
+
+            // 1.8秒后完全睁开眼睛，视线变清晰，显示猫脚印引导
+            setTimeout(() => {
+                document.body.classList.remove('eyes-blink');
+                document.body.classList.add('eyes-open');
+                scenePhase = 'walking';
+                document.getElementById('trail-guide').classList.add('show');
+            }, 1850);
+        }
+
+        // 生成柔和圆形发光粒子贴图（让成千上万颗粒子饱满有光晕）
+        function createGlowParticleTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.85)');
+            grad.addColorStop(0.7, 'rgba(255, 255, 255, 0.25)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 64, 64);
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        // 生成俯视彩蛋文字 "Merry Christmas Mia." 的三维粒子目标坐标
+        function generateEasterEggTextPoints() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 420;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = 'bold 115px "Georgia", serif';
+            ctx.fillText('Merry Christmas', 600, 145);
+            ctx.font = 'italic bold 130px "Georgia", serif';
+            ctx.fillText('Mia.', 600, 295);
+
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            const validPixels = [];
+            // 隔像素采样文字点阵
+            for (let y = 0; y < canvas.height; y += 3) {
+                for (let x = 0; x < canvas.width; x += 3) {
+                    const alpha = imgData[(y * canvas.width + x) * 4];
+                    if (alpha > 128) {
+                        validPixels.push({
+                            // 映射到水平面 (X, Z) 上，方便从俯视角度清晰阅读
+                            x: (x - canvas.width / 2) * 0.022,
+                            z: (y - canvas.height / 2) * 0.022
+                        });
+                    }
+                }
+            }
+
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const pt = validPixels[i % validPixels.length];
+                easterPos[i * 3] = pt.x + (Math.random() - 0.5) * 0.14;
+                easterPos[i * 3 + 1] = 2.0 + (Math.random() - 0.5) * 0.35; // 悬浮在空中平面
+                easterPos[i * 3 + 2] = pt.z + (Math.random() - 0.5) * 0.14;
+            }
+        }
 
         function init() {
             initKidHandwriting();
+            generateEasterEggTextPoints();
 
             const container = document.getElementById('canvas-container');
             scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x07120d, 0.02);
+            scene.fog = new THREE.FogExp2(0x06100c, 0.014);
 
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(0, 7.5, 23);
+            camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.copy(cameraWaypoints[0].pos);
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             container.appendChild(renderer.domElement);
 
-            // 柔和温暖的灯光系统
-            const ambientLight = new THREE.AmbientLight(0xfff5e6, 0.9);
+            // 柔和环境光与点光源
+            const ambientLight = new THREE.AmbientLight(0xfff5e6, 0.85);
             scene.add(ambientLight);
-            const pointLight = new THREE.PointLight(0xffe8b3, 1.1, 30);
-            pointLight.position.set(2, 13, 5);
+            const pointLight = new THREE.PointLight(0xffe8b3, 1.15, 35);
+            pointLight.position.set(2, 14, 6);
             scene.add(pointLight);
 
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
             controls.dampingFactor = 0.05;
-            controls.maxPolarAngle = Math.PI / 2 + 0.12;
+            // 允许垂直拖拽到接近正上方（俯视触发彩蛋）
+            controls.minPolarAngle = 0.08;
+            controls.maxPolarAngle = Math.PI / 2 + 0.08;
             controls.minDistance = 8;
-            controls.maxDistance = 36;
+            controls.maxDistance = 65;
+            controls.enabled = false; // 循迹走近期间锁定镜头控制，到达后解锁自由旋转俯视
 
             treeGroup = new THREE.Group();
             scene.add(treeGroup);
 
-            createWarmGreenTree();
+            createSnowGroundAndCatTrail();
+            createDenseParticleTreeAndTrunk();
             createFluffySilverCatAndStar();
             createPhotoGallery();
             createGentleSnow();
 
-            // 监听鼠标移动（用于悬停摸小猫）和点击（查看照片或点击小猫）
             window.addEventListener('pointermove', onPointerMove);
             window.addEventListener('pointerdown', onPointerDown);
             window.addEventListener('resize', onWindowResize);
+
+            // 尝试加载即播放音乐，同时启动睁眼动画
+            tryAutoPlayMusic();
+            startWakeUpSequence();
             animate();
         }
 
-        // 1. 柔和温润的绿色圣诞树 + 彩色灯光
-        function createWarmGreenTree() {
-            const particleCount = 4200;
-            const geometry = new THREE.BufferGeometry();
-            const positions = [];
-            const colors = [];
+        // 1. 创建月光雪地与 4 组发微光的小猫爪脚印路径
+        function createSnowGroundAndCatTrail() {
+            // 宁静的雪地地面
+            const groundGeo = new THREE.CircleGeometry(95, 64);
+            const groundMat = new THREE.MeshLambertMaterial({ color: 0x10221b });
+            const ground = new THREE.Mesh(groundGeo, groundMat);
+            ground.rotation.x = -Math.PI / 2;
+            ground.position.y = -6.8;
+            scene.add(ground);
 
-            const deepPine = new THREE.Color(0x144528);
-            const softForest = new THREE.Color(0x236b3e);
-            const sageGreen = new THREE.Color(0x3a8c57);
+            // 绘制发光猫爪印纹理
+            const pawCanvas = document.createElement('canvas');
+            pawCanvas.width = 128;
+            pawCanvas.height = 128;
+            const ctx = pawCanvas.getContext('2d');
+            ctx.shadowColor = '#ffe082';
+            ctx.shadowBlur = 18;
+            ctx.fillStyle = '#fff5cc';
+            // 主肉垫
+            ctx.beginPath();
+            ctx.ellipse(64, 78, 24, 19, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // 四个小脚趾垫
+            const toes = [
+                { x: 36, y: 52, r: 9.5 },
+                { x: 54, y: 40, r: 10 },
+                { x: 74, y: 40, r: 10 },
+                { x: 92, y: 52, r: 9.5 }
+            ];
+            toes.forEach(t => {
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            const pawTex = new THREE.CanvasTexture(pawCanvas);
 
+            // 在从远处的 Z=48 到树下 Z=14 的雪地上布置 4 组左右交替的小猫脚印
+            const zPositions = [47, 38, 29, 20];
+            zPositions.forEach((zBase, stepIdx) => {
+                const stepGroup = new THREE.Group();
+                // 每一步包含一左一右两只小猫脚印
+                [-1, 1].forEach((side, subIdx) => {
+                    const pawGeo = new THREE.PlaneGeometry(1.65, 1.65);
+                    const pawMat = new THREE.MeshBasicMaterial({
+                        map: pawTex,
+                        transparent: true,
+                        opacity: stepIdx === 0 ? 0.95 : 0.35, // 第一步最亮，指引往前走
+                        depthWrite: false
+                    });
+                    const pawMesh = new THREE.Mesh(pawGeo, pawMat);
+                    pawMesh.rotation.x = -Math.PI / 2;
+                    pawMesh.rotation.z = side * -0.15;
+                    pawMesh.position.set(side * 0.85, -6.72, zBase - subIdx * 2.2);
+                    pawMesh.userData = { stepIndex: stepIdx };
+                    stepGroup.add(pawMesh);
+                });
+                scene.add(stepGroup);
+                pawSteps.push(stepGroup);
+            });
+        }
+
+        // 2. 创建立体树干 + 12,500 颗带光晕的高密度实心感粒子圣诞树
+        function createDenseParticleTreeAndTrunk() {
+            // 初始只有树干（在远处清晰可见的树影轮廓）
+            const trunkGeo = new THREE.CylinderGeometry(0.45, 1.25, 14.5, 24);
+            const trunkMat = new THREE.MeshLambertMaterial({ color: 0x3b2618 });
+            trunkMesh = new THREE.Mesh(trunkGeo, trunkMat);
+            trunkMesh.position.set(0, 0.5, 0);
+            treeGroup.add(trunkMesh);
+
+            // 暗色枝干轮廓线（让远看时能隐约看到树的影子）
+            const silhouetteGeo = new THREE.ConeGeometry(6.4, 15.2, 24, 1, true);
+            const silhouetteMat = new THREE.MeshBasicMaterial({
+                color: 0x0d261a,
+                transparent: true,
+                opacity: 0.38,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+            const treeSilhouette = new THREE.Mesh(silhouetteGeo, silhouetteMat);
+            treeSilhouette.position.set(0, 1.1, 0);
+            treeGroup.add(treeSilhouette);
+
+            // 12,500 颗高密度粒子
+            treeGeometry = new THREE.BufferGeometry();
+            const colors = new Float32Array(PARTICLE_COUNT * 3);
+
+            const deepPine = new THREE.Color(0x134729);
+            const richGreen = new THREE.Color(0x226e40);
+            const brightSage = new THREE.Color(0x419c63);
             const lightColors = [
-                new THREE.Color(0xffca57),
-                new THREE.Color(0xe55353),
-                new THREE.Color(0xf48fb1),
-                new THREE.Color(0xb39ddb),
-                new THREE.Color(0x80cbc4)
+                new THREE.Color(0xffd54f), // 暖金灯
+                new THREE.Color(0xff5252), // 圣诞红灯
+                new THREE.Color(0xff80ab), // 樱花粉灯
+                new THREE.Color(0xb388ff), // 极光紫灯
+                new THREE.Color(0x80deea)  // 冰晶青灯
             ];
 
-            for (let i = 0; i < particleCount; i++) {
-                const ratio = i / particleCount;
-                const angle = ratio * Math.PI * 38;
-                const radius = (1 - ratio) * 6.6 + (Math.random() - 0.5) * 0.85;
-                const y = ratio * 15 - 6.5;
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                // 1) 目标圣诞树坐标（多层实心填充，既有内部体积感又有外层螺旋彩灯）
+                const ratio = Math.pow(Math.random(), 0.82); // 底部更饱满
+                const maxR = (1 - ratio) * 6.7;
+                // 混合内部填充粒子与外层枝叶粒子，让圣诞树显得饱满“实心”
+                const radialFill = Math.pow(Math.random(), 0.38);
+                const radius = maxR * radialFill + (Math.random() - 0.5) * 0.35;
+                const angle = ratio * Math.PI * 46 + Math.random() * Math.PI * 2;
+                const y = ratio * 15.2 - 6.5;
 
-                positions.push(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+                const tx = Math.cos(angle) * radius;
+                const ty = y;
+                const tz = Math.sin(angle) * radius;
 
+                treePos[i * 3] = tx;
+                treePos[i * 3 + 1] = ty;
+                treePos[i * 3 + 2] = tz;
+
+                // 2) 初始漫天飞雪旋转粒子坐标（远看时像夜空中的雪雾与微光）
+                const swirlAngle = Math.random() * Math.PI * 2;
+                const swirlR = 9 + Math.random() * 26;
+                const sx = Math.cos(swirlAngle) * swirlR;
+                const sy = -6 + Math.random() * 26;
+                const sz = Math.sin(swirlAngle) * swirlR;
+
+                swirlPos[i * 3] = sx;
+                swirlPos[i * 3 + 1] = sy;
+                swirlPos[i * 3 + 2] = sz;
+
+                currentPos[i * 3] = sx;
+                currentPos[i * 3 + 1] = sy;
+                currentPos[i * 3 + 2] = sz;
+
+                // 粒子颜色分配（外层更多彩色灯光，内层温润松针绿）
                 const rand = Math.random();
                 let c;
-                if (rand > 0.85) {
+                if (radialFill > 0.78 && rand > 0.76) {
                     c = lightColors[Math.floor(Math.random() * lightColors.length)];
-                } else if (rand > 0.55) {
-                    c = sageGreen;
+                } else if (rand > 0.58) {
+                    c = brightSage;
                 } else if (rand > 0.25) {
-                    c = softForest;
+                    c = richGreen;
                 } else {
                     c = deepPine;
                 }
-
-                colors.push(c.r, c.g, c.b);
+                colors[i * 3] = c.r;
+                colors[i * 3 + 1] = c.g;
+                colors[i * 3 + 2] = c.b;
             }
 
-            geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-            geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+            treeGeometry.setAttribute('position', new THREE.BufferAttribute(currentPos, 3));
+            treeGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
             const material = new THREE.PointsMaterial({
-                size: 0.24,
+                size: 0.34,
+                map: createGlowParticleTexture(),
                 vertexColors: true,
                 transparent: true,
-                opacity: 0.88
+                opacity: 0.92,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
             });
 
-            const treePoints = new THREE.Points(geometry, material);
+            treePoints = new THREE.Points(treeGeometry, material);
             treeGroup.add(treePoints);
         }
 
-        // 2. 毛茸茸的长毛银渐层小猫（粗长蓬松大尾巴 + 柔和浅绿眼睛）+ 头顶星星
+        // 3. 毛茸茸的长毛银渐层小猫（皮新新）+ 头顶星星（初始隐藏，随圣诞树凝聚出现）
         function createFluffySilverCatAndStar() {
             catGroup = new THREE.Group();
-            catGroup.position.set(0, 9.0, 0);
+            catGroup.position.set(0, 9.1, 0);
+            catGroup.scale.set(0.001, 0.001, 0.001); // 初始隐藏，成树时弹出
 
             const creamWhiteMat = new THREE.MeshLambertMaterial({ color: 0xf6f6f4 });
             const silverShadeMat = new THREE.MeshLambertMaterial({ color: 0x9aa3ab });
@@ -519,9 +732,8 @@
             const pupilMat = new THREE.MeshBasicMaterial({ color: 0x1e2b22 });
             const noseMat = new THREE.MeshBasicMaterial({ color: 0xe89ca8 });
 
-            // 添加一个透明的“摸猫感应区”球体，让鼠标更容易碰到整只小猫和大尾巴
             const hitBox = new THREE.Mesh(
-                new THREE.SphereGeometry(1.45, 16, 16),
+                new THREE.SphereGeometry(1.55, 16, 16),
                 new THREE.MeshBasicMaterial({ visible: false })
             );
             hitBox.position.set(0, 0.55, -0.2);
@@ -554,7 +766,6 @@
             headCap.position.set(0, 0.94, 0.05);
             catGroup.add(headCap);
 
-            // 腮毛、爪子、耳朵、浅绿眼睛
             [-1, 1].forEach(side => {
                 const cheekFluff = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), creamWhiteMat);
                 cheekFluff.scale.set(1.1, 0.85, 0.9);
@@ -589,7 +800,6 @@
                 catGroup.add(highlight);
             });
 
-            // 粉色小鼻子
             const nose = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 12), noseMat);
             nose.scale.set(1.25, 0.8, 0.8);
             nose.position.set(0, 0.84, 0.61);
@@ -612,7 +822,7 @@
                 catGroup.add(puff);
             });
 
-            // 长毛绒毛光晕粒子
+            // 绒毛光晕粒子
             const furCount = 650;
             const furGeo = new THREE.BufferGeometry();
             const furPos = [];
@@ -638,12 +848,7 @@
                 );
             }
             furGeo.setAttribute('position', new THREE.Float32BufferAttribute(furPos, 3));
-            const furMat = new THREE.PointsMaterial({
-                color: 0xeef2f5,
-                size: 0.09,
-                transparent: true,
-                opacity: 0.65
-            });
+            const furMat = new THREE.PointsMaterial({ color: 0xeef2f5, size: 0.09, transparent: true, opacity: 0.65 });
             catGroup.add(new THREE.Points(furGeo, furMat));
 
             // 头顶金色五角星
@@ -668,13 +873,13 @@
             treeGroup.add(catGroup);
         }
 
-        // 3. 环绕圣诞树挂上拍立得照片
+        // 4. 拍立得照片挂件（初始缩放隐藏，圣诞树粒子汇聚完成后优雅浮现）
         function createPhotoGallery() {
             const loader = new THREE.TextureLoader();
             for (let i = 1; i <= PHOTO_COUNT; i++) {
                 const ratio = i / (PHOTO_COUNT + 1);
                 const angle = i * 2.3;
-                const radius = (1 - ratio) * 6.9 + 0.85;
+                const radius = (1 - ratio) * 6.9 + 0.95;
                 const y = ratio * 13 - 5.2;
 
                 const frameGeo = new THREE.PlaneGeometry(1.85, 2.15);
@@ -694,43 +899,79 @@
                 group.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
                 group.lookAt(0, y, 0);
                 group.rotateY(Math.PI);
+                group.scale.set(0.001, 0.001, 0.001); // 初始隐藏
 
                 photo.userData = { imgSrc: `${i}.jpg` };
                 frame.userData = { imgSrc: `${i}.jpg` };
 
                 treeGroup.add(group);
+                photoGroups.push(group);
                 photoMeshes.push(photo, frame);
             }
         }
 
-        // 4. 舒缓慢速飘雪特效
+        // 5. 舒缓慢速飘雪特效
         let snowSystem;
         function createGentleSnow() {
-            const snowCount = 950;
+            const snowCount = 1300;
             const geo = new THREE.BufferGeometry();
             const pos = [];
             for (let i = 0; i < snowCount; i++) {
-                pos.push((Math.random() - 0.5) * 45, Math.random() * 32 - 10, (Math.random() - 0.5) * 45);
+                pos.push((Math.random() - 0.5) * 65, Math.random() * 36 - 8, (Math.random() - 0.5) * 65);
             }
             geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-            const mat = new THREE.PointsMaterial({ color: 0xf5f9f7, size: 0.15, transparent: true, opacity: 0.65 });
+            const mat = new THREE.PointsMaterial({
+                color: 0xf5f9f7,
+                size: 0.22,
+                map: createGlowParticleTexture(),
+                transparent: true,
+                opacity: 0.72,
+                depthWrite: false
+            });
             snowSystem = new THREE.Points(geo, mat);
             scene.add(snowSystem);
         }
 
-        // 将小猫的 3D 位置实时映射到屏幕坐标，确保气泡始终精准浮在小猫上方
+        // 推进脚步逻辑（点击雪地猫爪印时触发）
+        function advanceFootstep() {
+            if (scenePhase !== 'walking') return;
+            tryAutoPlayMusic(); // 首次用户点击必然成功触发音乐播放
+
+            if (walkStep < TOTAL_STEPS) {
+                // 点亮当前踩过的脚印，并预亮下一步脚印
+                if (pawSteps[walkStep]) {
+                    pawSteps[walkStep].children.forEach(m => m.material.opacity = 1.0);
+                }
+                walkStep++;
+                if (pawSteps[walkStep]) {
+                    pawSteps[walkStep].children.forEach(m => m.material.opacity = 0.95);
+                }
+
+                desiredCamPos.copy(cameraWaypoints[walkStep].pos);
+                desiredTarget.copy(cameraWaypoints[walkStep].target);
+
+                const guide = document.getElementById('trail-guide');
+                if (walkStep < TOTAL_STEPS) {
+                    guide.textContent = `🐾 Keep following the kitty's pawprints... (${walkStep}/${TOTAL_STEPS})`;
+                } else {
+                    // 到达树下！隐藏引导，开启漫天粒子汇聚成树动画
+                    guide.classList.remove('show');
+                    scenePhase = 'forming';
+                }
+            }
+        }
+
         function updateCatPopupPosition() {
             if (!catGroup) return;
             const popup = document.getElementById('cat-popup');
             const worldPos = new THREE.Vector3();
             catGroup.getWorldPosition(worldPos);
-            worldPos.y += 1.4; // 气泡定位于小猫头顶上方
+            worldPos.y += 1.4;
 
             worldPos.project(camera);
             const x = (worldPos.x * 0.5 + 0.5) * window.innerWidth;
             const y = (-worldPos.y * 0.5 + 0.5) * window.innerHeight;
 
-            // 限制在屏幕安全区域内，避免边缘裁切
             const clampedX = Math.max(185, Math.min(window.innerWidth - 185, x));
             const clampedY = Math.max(120, Math.min(window.innerHeight - 40, y));
 
@@ -738,11 +979,9 @@
             popup.style.top = `${clampedY}px`;
         }
 
-        // 鼠标移动检测：当猫爪指针移动到树顶小猫时弹出手写气泡
         function onPointerMove(event) {
+            if (scenePhase !== 'interactive') return;
             if (document.getElementById('photo-modal').style.display === 'flex') return;
-            if (document.getElementById('start-overlay').style.visibility !== 'hidden' &&
-                document.getElementById('start-overlay').style.opacity !== '0') return;
 
             mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
             mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
@@ -761,17 +1000,24 @@
             }
         }
 
-        // 点击交互：支持点击照片放大，也支持手机端轻触小猫弹出/收起气泡
         function onPointerDown(event) {
+            if (event.target.closest('#music-btn')) return;
+
+            // 阶段一：正在雪地循迹走近圣诞树（点击猫爪印或屏幕前方推进）
+            if (scenePhase === 'walking') {
+                advanceFootstep();
+                return;
+            }
+
+            if (scenePhase !== 'interactive') return;
             if (document.getElementById('photo-modal').style.display === 'flex') return;
-            if (event.target.closest('#music-btn') || event.target.closest('#start-overlay')) return;
 
             mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
             mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
             raycaster.setFromCamera(mouse, camera);
 
-            // 优先检测是否点击了树顶小猫（适配触屏设备）
+            // 检测是否点击树顶小猫
             const hitCat = raycaster.intersectObjects(catHitMeshes);
             const popup = document.getElementById('cat-popup');
             if (hitCat.length > 0) {
@@ -784,7 +1030,7 @@
                 popup.classList.remove('visible');
             }
 
-            // 检测是否点击了照片
+            // 检测是否点击照片
             const intersects = raycaster.intersectObjects(photoMeshes);
             if (intersects.length > 0) {
                 const imgSrc = intersects[0].object.userData.imgSrc;
@@ -793,7 +1039,6 @@
         }
 
         function openModal(src) {
-            // 打开照片时先收起小猫气泡，避免遮挡
             document.getElementById('cat-popup').classList.remove('visible');
             const modal = document.getElementById('photo-modal');
             const img = document.getElementById('modal-img');
@@ -815,18 +1060,106 @@
         }
 
         let clock = new THREE.Clock();
+        let topViewBlend = 0; // 0 = 圣诞树形态, 1 = 俯视彩蛋 "Merry Christmas Mia." 形态
+
         function animate() {
             requestAnimationFrame(animate);
             const elapsed = clock.getElapsedTime();
 
-            treeGroup.rotation.y += 0.0028;
+            // 1. 循迹走近阶段：丝滑推进镜头
+            if (scenePhase === 'waking' || scenePhase === 'walking') {
+                camera.position.lerp(desiredCamPos, 0.055);
+                controls.target.lerp(desiredTarget, 0.055);
+                camera.lookAt(controls.target);
+
+                // 脚步呼吸闪烁提示
+                if (scenePhase === 'walking' && pawSteps[walkStep]) {
+                    const pulse = 0.65 + Math.sin(elapsed * 4.5) * 0.35;
+                    pawSteps[walkStep].children.forEach(m => m.material.opacity = pulse);
+                }
+            } else if (scenePhase === 'forming') {
+                camera.position.lerp(desiredCamPos, 0.05);
+                controls.target.lerp(desiredTarget, 0.05);
+                camera.lookAt(controls.target);
+
+                // 粒子从漫天飞舞逐渐汇聚成圣诞树（约 2.6 秒完成）
+                formProgress = Math.min(1, formProgress + 0.0085);
+                const ease = 1 - Math.pow(1 - formProgress, 3);
+
+                // 当粒子汇聚超过 70% 时，树顶小猫与挂满的拍立得照片优雅浮现
+                if (ease > 0.65) {
+                    const popScale = Math.min(1, (ease - 0.65) / 0.35);
+                    catGroup.scale.setScalar(popScale);
+                    photoGroups.forEach((g, idx) => {
+                        const delayScale = Math.max(0.001, Math.min(1, (popScale * 1.3) - idx * 0.05));
+                        g.scale.setScalar(delayScale);
+                    });
+                }
+
+                if (formProgress >= 1) {
+                    scenePhase = 'interactive';
+                    controls.enabled = true; // 解锁自由旋转与俯视拖拽
+                    document.getElementById('ui-hud').classList.add('visible');
+                }
+            }
+
+            // 2. 检测俯视角度彩蛋：当视角拖拽到俯视（polarAngle 接近 0，即相机处于高处俯瞰）
+            if (scenePhase === 'interactive') {
+                const polarAngle = controls.getPolarAngle(); // 0 为正头顶俯视，PI/2 为平视
+                // 当 polarAngle 小于 0.62 弧度（约 35 度俯角以内）时触发彩蛋变形
+                const targetEaster = polarAngle < 0.62 ? 1.0 : 0.0;
+                topViewBlend += (targetEaster - topViewBlend) * 0.055;
+
+                // 俯视拼字时让树干、照片与小猫暂时淡出缩放，让文字清晰呈现；拉回平视时恢复
+                const treePropsScale = Math.max(0.001, 1 - topViewBlend * 1.15);
+                trunkMesh.scale.set(treePropsScale, 1, treePropsScale);
+                catGroup.scale.setScalar(treePropsScale);
+                photoGroups.forEach(g => g.scale.setScalar(treePropsScale));
+            }
+
+            // 3. 更新 12,500 颗粒子位置（飞舞 -> 成树 -> 俯视拼出 "Merry Christmas Mia."）
+            const posArr = treeGeometry.attributes.position.array;
+            const formEase = 1 - Math.pow(1 - formProgress, 3);
+
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const idx = i * 3;
+                // 飞舞态的缓慢螺旋浮动
+                const angleOffset = elapsed * 0.45 + i * 0.0005;
+                const sx = swirlPos[idx] * Math.cos(angleOffset * 0.2) - swirlPos[idx + 2] * Math.sin(angleOffset * 0.2);
+                const sy = swirlPos[idx + 1] + Math.sin(elapsed + i) * 0.25;
+                const sz = swirlPos[idx] * Math.sin(angleOffset * 0.2) + swirlPos[idx + 2] * Math.cos(angleOffset * 0.2);
+
+                // 插值到圣诞树位置
+                let tx = sx + (treePos[idx] - sx) * formEase;
+                let ty = sy + (treePos[idx + 1] - sy) * formEase;
+                let tz = sz + (treePos[idx + 2] - sz) * formEase;
+
+                // 如果处于俯视彩蛋模式，进一步插值到 "Merry Christmas Mia." 文字坐标
+                if (topViewBlend > 0.001) {
+                    // 抵消 treeGroup 自转，确保文字始终正向朝向用户屏幕
+                    const rotY = -treeGroup.rotation.y;
+                    const ex = easterPos[idx] * Math.cos(rotY) - easterPos[idx + 2] * Math.sin(rotY);
+                    const ez = easterPos[idx] * Math.sin(rotY) + easterPos[idx + 2] * Math.cos(rotY);
+
+                    tx = tx + (ex - tx) * topViewBlend;
+                    ty = ty + (easterPos[idx + 1] - ty) * topViewBlend;
+                    tz = tz + (ez - tz) * topViewBlend;
+                }
+
+                posArr[idx] = tx;
+                posArr[idx + 1] = ty;
+                posArr[idx + 2] = tz;
+            }
+            treeGeometry.attributes.position.needsUpdate = true;
+
+            // 圣诞树缓缓自转（俯视看文字时减缓自转以便阅读）
+            treeGroup.rotation.y += 0.0028 * (1 - topViewBlend * 0.85);
 
             if (topStarMesh) {
                 topStarMesh.rotation.y += 0.022;
             }
 
-            // 如果正在摸小猫，小猫会开心地点点头晃一晃，气泡也会跟着移动
-            if (catGroup) {
+            if (catGroup && scenePhase === 'interactive') {
                 if (isHoveringCat) {
                     catGroup.rotation.z = Math.sin(elapsed * 8) * 0.08;
                     updateCatPopupPosition();
@@ -835,18 +1168,20 @@
                 }
             }
 
-            // 雪花缓慢下落 + 轻柔左右摇曳
-            const positions = snowSystem.geometry.attributes.position.array;
-            for (let i = 0; i < positions.length; i += 3) {
-                positions[i] += Math.sin(elapsed * 0.5 + i) * 0.004;
-                positions[i + 1] -= 0.018;
-                if (positions[i + 1] < -10) {
-                    positions[i + 1] = 22;
+            // 慢速飘雪动画（粒子汇聚期间雪花还会产生向树心旋聚的动感）
+            const snowPos = snowSystem.geometry.attributes.position.array;
+            for (let i = 0; i < snowPos.length; i += 3) {
+                snowPos[i] += Math.sin(elapsed * 0.5 + i) * 0.004;
+                snowPos[i + 1] -= 0.018;
+                if (snowPos[i + 1] < -8) {
+                    snowPos[i + 1] = 24;
                 }
             }
             snowSystem.geometry.attributes.position.needsUpdate = true;
 
-            controls.update();
+            if (controls.enabled) {
+                controls.update();
+            }
             renderer.render(scene, camera);
         }
 
